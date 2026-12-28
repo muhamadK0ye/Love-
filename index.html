@@ -1,0 +1,229 @@
+DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8" /> <meta
+name="viewport" content="width=device-width, initial-scale=1.0" /> <title>For You</title> <style>
+●
+{
+box-sizing: border-box; margin: 0; padding: 0; }
+:root { --pink-light: #ffe4ec; --pink-mid: #ff99b8; --pink-deep: #ff4d7d; --red-main: #d62839; --red-
+dark: #9e1222; --card-bg: rgba(255, 250, 252, 0.92); }
+body { min-height: 100vh; font-family: "Georgia"
+,
+"Times New Roman"
+, serif; background: linear-
+gradient(135deg, #ffd1df 0%, #ff8fab 45%, #d62839 100%); color: var(--red-dark); display: flex;
+align-items: center; justify-content: center; overflow: hidden; padding: 20px; position: relative; }
+/* Falling animation layer */ #falling-layer { position: fixed; inset: 0; pointer-events: none;
+overflow: hidden; z-index: 0; }
+.falling-item { position: absolute; top: -10vh; user-select: none; will-change: transform, opacity;
+animation-name: fallAndSway; animation-timing-function: linear; animation-iteration-count:
+infinite; filter: drop-shadow(0 2px 4px rgba(158, 18, 34, 0.25)); }
+@keyframes fallAndSway { 0% { transform: translate3d(0,
+-10vh, 0) rotate(0deg); opacity: 0; }
+10% { opacity: 0.95; } 50% { transform: translate3d(var(--sway, 30px), 50vh, 0) rotate(180deg); }
+90% { opacity: 0.95; } 100% { transform: translate3d(calc(var(--sway, 30px) *
+-0.5), 112vh, 0)
+rotate(360deg); opacity: 0; } }
+/* Main container */ .stage { position: relative; z-index: 1; width: 100%; max-width: 960px;
+display: flex; align-items: center; justify-content: center; }
+/* Horizontal question card */ .card { width: 100%; background: var(--card-bg); border: 2px solid
+rgba(214, 40, 57, 0.28); border-radius: 28px; box-shadow: 0 20px 55px rgba(158, 18, 34, 0.28);
+padding: 32px 36px; display: flex; flex-direction: row; align-items: center; gap: 32px; backdrop-
+filter: blur(8px); transition: transform 0.35s ease, opacity 0.35s ease; }
+.card.hidden { display: none; }
+.image-panel { flex: 0 0 320px; display: flex; align-items: center; justify-content: center; }
+.cat-img { width: 300px; height: 300px; object-fit: cover; border-radius: 22px; border: 4px solid
+var(--pink-deep); box-shadow: 0 10px 26px rgba(214, 40, 57, 0.25); background: var(--pink-
+light); transition: transform 0.25s ease; }
+.content-panel { flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content:
+center; gap: 18px; }
+h1 { font-size: 2rem; line-height: 1.25; color: var(--red-main); }
+.subtitle { font-size: 1.05rem; line-height: 1.5; color: #6b1d2f; }
+.counter-badge { font-size: 0.9rem; color: var(--red-dark); background: rgba(255, 77, 125, 0.14);
+padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255, 77, 125, 0.3); }
+.buttons { display: flex; flex-direction: row; align-items: center; gap: 16px; margin-top: 8px; flex-
+wrap: wrap; }
+button { font-family: inherit; font-size: 1.1rem; font-weight: bold; padding: 13px 34px; border:
+none; border-radius: 999px; cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s
+ease, background 0.18s ease; }
+#yesBtn { background: linear-gradient(135deg, var(--pink-deep), var(--red-main)); color: #fff;
+box-shadow: 0 8px 20px rgba(214, 40, 57, 0.35); }
+#yesBtn:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 12px 26px rgba(214,
+40, 57, 0.45); }
+#noBtn { background: #fff; color: var(--red-main); border: 2px solid var(--red-main); box-shadow:
+0 4px 12px rgba(158, 18, 34, 0.15); }
+#noBtn:hover { background: var(--pink-light); transform: translateY(-1px); }
+#noBtn.hidden { display: none; }
+/* Final horizontal letter page */ .letter-card { width: 100%; background: linear-gradient(135deg,
+#fff5f8 0%, #ffe6ee 100%); border: 2px solid rgba(214, 40, 57, 0.32); border-radius: 28px; box-
+shadow: 0 22px 60px rgba(158, 18, 34, 0.32); padding: 36px 40px; display: flex; flex-direction:
+row; align-items: center; gap: 36px; }
+.letter-card.hidden { display: none; }
+.letter-text { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.letter-text h2 { font-size: 2rem; color: var(--red-main); }
+.letter-text p { font-size: 1.08rem; line-height: 1.65; color: #5c1426; }
+.letter-signature { margin-top: 8px; font-style: italic; font-weight: bold; color: var(--red-main); font-
+size: 1.15rem; }
+.rose-cat-wrap { flex: 0 0 320px; display: flex; align-items: center; justify-content: center; }
+.rose-cat-img { width: 300px; height: 300px; object-fit: cover; border-radius: 22px; border: 4px
+solid var(--red-main); box-shadow: 0 12px 30px rgba(214, 40, 57, 0.3); background: var(--pink-
+light); } </style> </head> <body> <div id="falling-layer" aria-hidden="true"></div>
+<main class="stage"> <!-- Question View (Horizontal) --> <section id="questionCard"
+class="card"> <div class="image-panel"> <img id="catImage" class="cat-img"
+src="3E059B69-6CFE-4C73-BE39-4693A437ED30
+_
+IMG
+_
+6465.jpeg" alt="Cute cat" /> </div>
+<div class="content-panel"> <span id="stepBadge" class="counter-badge">Cat 1 of 7</span>
+<h1 id="questionTitle">Will you say Yes?</h1> <p id="questionSubtitle" class="subtitle"> I have
+a special letter waiting for you. Choose carefully! </p> <div class="buttons"> <button
+id="yesBtn" type="button">Yes</button> <button id="noBtn" type="button">No</button> </div>
+</div> </section>
+<!-- Final Letter View (Horizontal) --> <section id="letterCard" class="letter-card hidden"> <div
+ڕاز، >class="letter-text" dir="rtl" lang="ckb"> <p
+ڕاستییەکەی
+دڵم
+بەوە
+تەنگە
+بەینمان
+وا
+.
+بووە
+هیچ
+مەبەستێکی
+خراپم
+نەبووە،
+بەڵام
+ئەگەر
+بە
+قسەیەک
+یان
+بێدەنگییەک
+دڵتم
+ڕەنجاندبێت،
+لە
+دڵەوە
+داوای
+لێبووردن
+دەکەم.
+هاوڕێیەتیی
+تۆ
+ﻻم
+زۆر
+گرنگە؛
+دەزانم
+هەڵەم
+کرد
+و
+مافی
+خۆتە
+دڵگران
+.
+بیت
+پاساو
+ناهێنمەوە،
+تەنها
+دەمەوێت
+بڵێم
+بەڕاستی
+پەشیمانم.
+نامەوێت
+پەیوەندییەکەمان
+ئاوا
+.بڕوات
+</p> </div> <div class="rose-cat-wrap"> <img id="roseCatImage" class="rose-cat-img"
+src="cat-rose.jpg" alt="Cat holding a rose" /> </div> </section> </main>
+<script> const catSequence = [ { src: "3E059B69-6CFE-4C73-
+BE39-4693A437ED30
+_
+IMG
+_
+6465.jpeg"
+, title: "Will you say Yes?"
+, subtitle: "I have a special
+letter waiting for you. Choose carefully!" }, { src: "2886938B-FD10-45F3-
+B068-10586F5B2230
+_
+IMG
+_
+6466.jpeg"
+, title: "Are you sure about No?"
+, subtitle: "Look at that
+side-eye... maybe rethink your answer?" }, { src: "E539368D-F737-45E6-
+B387-64460C6CE525
+_
+IMG
+_
+6467.jpeg"
+, title: "Please say Yes!"
+, subtitle: "Even the cat is
+praying you click Yes right now.
+" }, { src: "41276D28-68BE-49DE-
+B397-5C64F7F20F18
+_
+IMG
+_
+6463.jpeg"
+, title: "Don't make me do it!"
+, subtitle: "You're running
+out of No clicks, you know.
+" }, { src: "cat5.jpg"
+, title: "Still pressing No?"
+, subtitle: "Just click Yes
+already, it's much nicer!" }, { src: "cat6.jpg"
+, title: "Pretty please?"
+, subtitle: "Almost out of
+chances to say No...
+" }, { src: "cat7.jpg"
+, title: "Last chance for No!"
+, subtitle: "One more No and
+that button disappears forever.
+;] } "
+let noClicks = 0; const maxNoClicks = 7;
+const catImage = document.getElementById("catImage"); const stepBadge =
+document.getElementById("stepBadge"); const questionTitle =
+document.getElementById("questionTitle"); const questionSubtitle =
+document.getElementById("questionSubtitle"); const yesBtn =
+document.getElementById("yesBtn"); const noBtn = document.getElementById("noBtn"); const
+questionCard = document.getElementById("questionCard"); const letterCard =
+document.getElementById("letterCard");
+noBtn.addEventListener("click"
+, () => { noClicks += 1;
+if (noClicks >= maxNoClicks) { // Hide No button after the 7th click, leaving only Yes
+noBtn.classList.add("hidden"); stepBadge.textContent = "Only Yes remains!";
+questionTitle.textContent = "Okay, no more No!"; questionSubtitle.textContent = "Looks like Yes
+is your only option now.
+"; yesBtn.style.transform = "scale(1.12)"; return; }
+const next = catSequence[noClicks]; catImage.src = next.src; stepBadge.textContent = Cat $
+{noClicks + 1} of 7; questionTitle.textContent = next.title; questionSubtitle.textContent =
+next.subtitle;
+// Subtle bounce on image change catImage.style.transform = "scale(0.94)"; setTimeout(() =>
+{ catImage.style.transform = "scale(1)"; }, 150); });
+yesBtn.addEventListener("click"
+, () => { questionCard.classList.add("hidden");
+letterCard.classList.remove("hidden"); });
+// Continuous falling flowers, hearts, and moons const fallingLayer =
+document.getElementById("falling-layer"); const symbols = ["🌸"
+,
+"🌺"
+,
+"🌹"
+,
+"❤"
+,
+"💖"
+,
+"💗"
+,
+"
+🌙
+"
+,
+"🌛"]; const itemCount = 34;
+for (let i = 0; i < itemCount; i++) { const el = document.createElement("span"); el.className =
+"falling-item"; el.textContent = symbols[i % symbols.length]; el.style.left = ${Math.random()
+* 100}vw; el.style.fontSize = ${16 + Math.random() * 20}px; el.style.animationDuration
+= ${7 + Math.random() * 8}s; el.style.animationDelay = ${-Math.random() * 15}s;
+el.style.setProperty("
+--sway"
+, ${(Math.random() - 0.5) * 90}px);
+fallingLayer.appendChild(el); } </script> </body> </html>
